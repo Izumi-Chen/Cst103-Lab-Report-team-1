@@ -389,6 +389,7 @@ void search_books(const struct Book books[], int book_count)
 
     printf("  1. Book ID\n  2. Title keyword\n");
     printf("------------------------------------------------------\n");
+    // clear prompting for searching type input
     while (1)
     {
         printf("Search option    : ");
@@ -452,7 +453,7 @@ void search_books(const struct Book books[], int book_count)
             if (strstr(title, query) != NULL)
                 match = 1;
         }
-
+        // searching success message displayed to update user
         // prints result table if book is found
         if (match)
         {
@@ -825,8 +826,7 @@ void view_member_details(const struct Book books[], int book_count,
     printf("======================================================\n");
     char member_id[MEMBER_ID_SIZE];
     if (read_id("Member ID        : ", member_id) == 0)
-        return;
-
+        return; 
     // records index of matched members, then display user information
     int index = find_member_by_id(members, member_count, member_id);
     if (index == -1)
@@ -834,6 +834,7 @@ void view_member_details(const struct Book books[], int book_count,
         printf("Member not found.\n");
         return;
     }
+    // not found error displayed to update user
     printf("Member name      : %s\n", members[index].name);
     print_borrowed_books(members[index], books, book_count);
     printf("------------------------------------------------------\n");
@@ -862,7 +863,7 @@ long pay_fine(struct Member members[], int member_count)
         printf("Member not found.\n");
         return 0;
     }
-
+    // not found error displayed to update user
     long balance = (long)(members[index].outstanding_fine * 100 + 0.5);
     printf("Outstanding fine : RM %.2f\n", members[index].outstanding_fine);
     if (balance == 0)
@@ -877,6 +878,7 @@ long pay_fine(struct Member members[], int member_count)
         int result = scanf("%lf", &amount);
         if (result == EOF)
             return 0;
+        //Returns 0 in case of invalied input to prevent error
         int extra = check_extra_input();
 
         if (result != 1 || extra == 1 || !(amount > 0))
